@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "TaskDemo (C# + C++)": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    }
+  }
+}

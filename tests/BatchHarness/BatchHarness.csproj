@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../../src/VisionSdk/VisionSdk.csproj" />
+        <PackageReference Include="OpenCvSharp4.Windows" Version="4.9.0.20240103" />
+    </ItemGroup>
+    <Import Project="../../build/VisionNative.targets" />
+</Project>

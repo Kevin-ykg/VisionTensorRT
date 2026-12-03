@@ -1,0 +1,42 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- 项目原创图标：检测框四角 + 字母 Y，表示 YOLO 的单次视觉检测。
+         修改此矢量后运行 tools/生成应用图标.ps1，同步生成窗口和 EXE 的多尺寸 ICO。 -->
+    <DrawingImage x:Key="YoloVisionIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#122235">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,64,64" RadiusX="14" RadiusY="14" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M 23,12 L 13,12 13,23 M 41,12 L 51,12 51,23 M 13,41 L 13,51 23,51 M 51,41 L 51,51 41,51">
+                    <GeometryDrawing.Pen>
+                        <Pen
+                            Brush="#7CE8CF"
+                            Thickness="4"
+                            StartLineCap="Round"
+                            EndLineCap="Round"
+                            LineJoin="Round" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M 22,24 L 32,35 42,24 M 32,35 L 32,46">
+                    <GeometryDrawing.Pen>
+                        <Pen
+                            Brush="#ECF6FF"
+                            Thickness="5"
+                            StartLineCap="Round"
+                            EndLineCap="Round"
+                            LineJoin="Round" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#59AFFF">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="32,18" RadiusX="3" RadiusY="3" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>

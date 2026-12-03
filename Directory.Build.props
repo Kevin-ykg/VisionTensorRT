@@ -1,0 +1,13 @@
+<Project>
+    <!-- 托管项目共享 x64、可空检查及告警即错误；原生工程使用各自的工具链属性。 -->
+    <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+        <TargetFramework>net8.0-windows</TargetFramework>
+        <PlatformTarget>x64</PlatformTarget>
+        <Platforms>x64</Platforms>
+        <OutputPath>bin\$(Configuration)\</OutputPath>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <LangVersion>latest</LangVersion>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    </PropertyGroup>
+</Project>

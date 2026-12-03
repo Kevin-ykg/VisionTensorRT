@@ -1,0 +1,59 @@
+# Visual Studio & IDE
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vsidx
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+
+# .NET / C# 编译输出
+**/bin/
+**/obj/
+TestResults/
+*.nupkg
+*.snupkg
+
+# C++ / MSBuild / CMake 临时与输出文件
+x64/
+x86/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+*.tlog
+*.ilk
+*.pdb
+*.ipdb
+*.iobj
+*.exp
+*.lib
+*.dll
+*.exe
+
+# Python 缓存与本地依赖环境
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+deps/python/
+
+# 本机配置（每台机器路径不同，由 configure_local.py 生成）
+local.settings.json
+
+# 运行产物、日志、模型与大型二进制文件
+artifacts/
+models/
+*.engine
+*.onnx
+*.pt
+*.log
+*.tmp
+*.bak

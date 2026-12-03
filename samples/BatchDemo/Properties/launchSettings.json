@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "BatchDemo (C# + C++)": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    }
+  }
+}

@@ -1,0 +1,3 @@
+#include "resource.h"
+// Keep one editable CUDA source; embed it verbatim in the DLL for NVRTC.
+IDR_VISION_CUDA RCDATA "cuda/vision_kernels.cu"

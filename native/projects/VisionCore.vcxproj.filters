@@ -1,0 +1,36 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+    <ItemGroup>
+        <Filter Include="Source Files" />
+        <Filter Include="Resources" />
+        <Filter Include="Header Files" />
+    </ItemGroup>
+    <ItemGroup>
+        <ClCompile Include="..\src\core\TensorRtEngine.cpp">
+            <Filter>Source Files</Filter>
+        </ClCompile>
+        <ClCompile Include="..\src\core\TaskData.cpp">
+            <Filter>Source Files</Filter>
+        </ClCompile>
+        <ClCompile Include="..\src\rendering\Canvas.cpp">
+            <Filter>Source Files</Filter>
+        </ClCompile>
+        <ClCompile Include="..\src\rendering\RenderValidation.cpp">
+            <Filter>Source Files</Filter>
+        </ClCompile>
+        <ClInclude Include="..\src\core\TensorRtEngine.hpp">
+            <Filter>Header Files</Filter>
+        </ClInclude>
+        <ClInclude Include="..\src\core\TaskData.hpp">
+            <Filter>Header Files</Filter>
+        </ClInclude>
+        <ClInclude Include="..\src\rendering\Canvas.hpp">
+            <Filter>Header Files</Filter>
+        </ClInclude>
+        <ClInclude Include="..\src\core\CudaResources.hpp">
+            <Filter>Header Files</Filter>
+        </ClInclude>
+        <ClInclude Include="..\src\tasks\YoloTask.hpp">
+            <Filter>Header Files</Filter>
+        </ClInclude>
+    </ItemGroup>
+</Project>

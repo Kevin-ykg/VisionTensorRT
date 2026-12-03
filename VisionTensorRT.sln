@@ -1,0 +1,155 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.0.0
+MinimumVisualStudioVersion = 17.0.0.0
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VisionWpf", "src\VisionWpf\VisionWpf.csproj", "{77F5641A-F8E2-4416-BC91-778FCA2E2506}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VisionNative", "native\VisionNative.vcxproj", "{1798850B-9C98-430E-8A48-951F51ED9397}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VisionSdk", "src\VisionSdk\VisionSdk.csproj", "{A8786150-36D5-44A2-8332-DF9132A97747}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VisionHarness", "tests\VisionHarness\VisionHarness.csproj", "{BD025005-0CC5-4384-86AD-647DAA1BE668}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LegacyBaseline", "tests\LegacyBaseline\LegacyBaseline.csproj", "{398A6FD5-7612-4F36-9726-C667AB301409}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskDemo", "samples\TaskDemo\TaskDemo.csproj", "{2C914A77-6629-46A4-A858-D8843E115BC3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BatchDemo", "samples\BatchDemo\BatchDemo.csproj", "{CDD7A404-CA54-4AC8-A6B8-E987478FA29A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BatchHarness", "tests\BatchHarness\BatchHarness.csproj", "{D389420E-5F3A-440E-A0BE-A5F3A3FBAF63}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UiLogicChecks", "tests\UiLogicChecks\UiLogicChecks.csproj", "{B091DCD5-9A12-4E9A-8F12-301626668C20}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Build and export tools", "Build and export tools", "{6310772A-A7E0-4640-A846-94DC3E1786DF}"
+	ProjectSection(SolutionItems) = preProject
+		.clang-format = .clang-format
+		.editorconfig = .editorconfig
+		tests\batch_checks.py = tests\batch_checks.py
+		tests\batch_export_checks.py = tests\batch_export_checks.py
+		tests\batch_native_checks.py = tests\batch_native_checks.py
+		tools\bootstrap_headers.py = tools\bootstrap_headers.py
+		tools\build.py = tools\build.py
+		tools\check_engine.py = tools\check_engine.py
+		tools\configure_local.py = tools\configure_local.py
+		tests\development_smoke.py = tests\development_smoke.py
+		Directory.Build.props = Directory.Build.props
+		tools\engine_builder.py = tools\engine_builder.py
+		tests\export_contract_checks.py = tests\export_contract_checks.py
+		tools\export_pt.py = tools\export_pt.py
+		tests\lifecycle.py = tests\lifecycle.py
+		local.settings.json = local.settings.json
+		tools\model_contract.py = tools\model_contract.py
+		tests\native_render_checks.py = tests\native_render_checks.py
+		tests\onboarding_checks.py = tests\onboarding_checks.py
+		tools\precision.py = tools\precision.py
+		tools\prepare_models.py = tools\prepare_models.py
+		pyproject.toml = pyproject.toml
+		tests\refactor_performance.py = tests\refactor_performance.py
+		tests\refactor_regression.py = tests\refactor_regression.py
+		tools\report_validation.py = tools\report_validation.py
+		tools\run_validation.py = tools\run_validation.py
+		tests\single_image_response_checks.py = tests\single_image_response_checks.py
+		tools\validate_numerics.py = tools\validate_numerics.py
+		tools\validate_pytorch.py = tools\validate_pytorch.py
+		tests\video_cache_checks.py = tests\video_cache_checks.py
+		tests\view_save_checks.py = tests\view_save_checks.py
+		build\VisionNative.targets = build\VisionNative.targets
+		瀵煎嚭妯″瀷.ps1 = 瀵煎嚭妯″瀷.ps1
+		tools\鐢熸垚搴旂敤鍥炬爣.ps1 = tools\鐢熸垚搴旂敤鍥炬爣.ps1
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VisionCore", "native\projects\VisionCore.vcxproj", "{933FF8AC-DF07-58B4-A1FC-A12F8F8B0A20}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VisionDetection", "native\projects\VisionDetection.vcxproj", "{8BCFA1FF-5BA4-5901-8B89-D18F0947B105}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VisionClassification", "native\projects\VisionClassification.vcxproj", "{942BE372-31A2-5545-A749-56CDBE874844}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VisionSegmentation", "native\projects\VisionSegmentation.vcxproj", "{99BF48C6-A495-54A1-9582-3AFC0EFC7846}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VisionPose", "native\projects\VisionPose.vcxproj", "{906F9A1E-32C6-5444-8173-73B09324EBD7}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VisionObb", "native\projects\VisionObb.vcxproj", "{9AA007E2-C977-51EC-9E3F-CEE19D286A8E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{77F5641A-F8E2-4416-BC91-778FCA2E2506}.Debug|x64.ActiveCfg = Debug|x64
+		{77F5641A-F8E2-4416-BC91-778FCA2E2506}.Debug|x64.Build.0 = Debug|x64
+		{77F5641A-F8E2-4416-BC91-778FCA2E2506}.Release|x64.ActiveCfg = Release|x64
+		{77F5641A-F8E2-4416-BC91-778FCA2E2506}.Release|x64.Build.0 = Release|x64
+		{1798850B-9C98-430E-8A48-951F51ED9397}.Debug|x64.ActiveCfg = Debug|x64
+		{1798850B-9C98-430E-8A48-951F51ED9397}.Debug|x64.Build.0 = Debug|x64
+		{1798850B-9C98-430E-8A48-951F51ED9397}.Release|x64.ActiveCfg = Release|x64
+		{1798850B-9C98-430E-8A48-951F51ED9397}.Release|x64.Build.0 = Release|x64
+		{A8786150-36D5-44A2-8332-DF9132A97747}.Debug|x64.ActiveCfg = Debug|x64
+		{A8786150-36D5-44A2-8332-DF9132A97747}.Debug|x64.Build.0 = Debug|x64
+		{A8786150-36D5-44A2-8332-DF9132A97747}.Release|x64.ActiveCfg = Release|x64
+		{A8786150-36D5-44A2-8332-DF9132A97747}.Release|x64.Build.0 = Release|x64
+		{BD025005-0CC5-4384-86AD-647DAA1BE668}.Debug|x64.ActiveCfg = Debug|x64
+		{BD025005-0CC5-4384-86AD-647DAA1BE668}.Debug|x64.Build.0 = Debug|x64
+		{BD025005-0CC5-4384-86AD-647DAA1BE668}.Release|x64.ActiveCfg = Release|x64
+		{BD025005-0CC5-4384-86AD-647DAA1BE668}.Release|x64.Build.0 = Release|x64
+		{398A6FD5-7612-4F36-9726-C667AB301409}.Debug|x64.ActiveCfg = Debug|x64
+		{398A6FD5-7612-4F36-9726-C667AB301409}.Debug|x64.Build.0 = Debug|x64
+		{398A6FD5-7612-4F36-9726-C667AB301409}.Release|x64.ActiveCfg = Release|x64
+		{398A6FD5-7612-4F36-9726-C667AB301409}.Release|x64.Build.0 = Release|x64
+		{2C914A77-6629-46A4-A858-D8843E115BC3}.Debug|x64.ActiveCfg = Debug|x64
+		{2C914A77-6629-46A4-A858-D8843E115BC3}.Debug|x64.Build.0 = Debug|x64
+		{2C914A77-6629-46A4-A858-D8843E115BC3}.Release|x64.ActiveCfg = Release|x64
+		{2C914A77-6629-46A4-A858-D8843E115BC3}.Release|x64.Build.0 = Release|x64
+		{CDD7A404-CA54-4AC8-A6B8-E987478FA29A}.Debug|x64.ActiveCfg = Debug|x64
+		{CDD7A404-CA54-4AC8-A6B8-E987478FA29A}.Debug|x64.Build.0 = Debug|x64
+		{CDD7A404-CA54-4AC8-A6B8-E987478FA29A}.Release|x64.ActiveCfg = Release|x64
+		{CDD7A404-CA54-4AC8-A6B8-E987478FA29A}.Release|x64.Build.0 = Release|x64
+		{D389420E-5F3A-440E-A0BE-A5F3A3FBAF63}.Debug|x64.ActiveCfg = Debug|x64
+		{D389420E-5F3A-440E-A0BE-A5F3A3FBAF63}.Debug|x64.Build.0 = Debug|x64
+		{D389420E-5F3A-440E-A0BE-A5F3A3FBAF63}.Release|x64.ActiveCfg = Release|x64
+		{D389420E-5F3A-440E-A0BE-A5F3A3FBAF63}.Release|x64.Build.0 = Release|x64
+		{B091DCD5-9A12-4E9A-8F12-301626668C20}.Debug|x64.ActiveCfg = Debug|x64
+		{B091DCD5-9A12-4E9A-8F12-301626668C20}.Debug|x64.Build.0 = Debug|x64
+		{B091DCD5-9A12-4E9A-8F12-301626668C20}.Release|x64.ActiveCfg = Release|x64
+		{B091DCD5-9A12-4E9A-8F12-301626668C20}.Release|x64.Build.0 = Release|x64
+		{933FF8AC-DF07-58B4-A1FC-A12F8F8B0A20}.Debug|x64.ActiveCfg = Debug|x64
+		{933FF8AC-DF07-58B4-A1FC-A12F8F8B0A20}.Debug|x64.Build.0 = Debug|x64
+		{933FF8AC-DF07-58B4-A1FC-A12F8F8B0A20}.Release|x64.ActiveCfg = Release|x64
+		{933FF8AC-DF07-58B4-A1FC-A12F8F8B0A20}.Release|x64.Build.0 = Release|x64
+		{8BCFA1FF-5BA4-5901-8B89-D18F0947B105}.Debug|x64.ActiveCfg = Debug|x64
+		{8BCFA1FF-5BA4-5901-8B89-D18F0947B105}.Debug|x64.Build.0 = Debug|x64
+		{8BCFA1FF-5BA4-5901-8B89-D18F0947B105}.Release|x64.ActiveCfg = Release|x64
+		{8BCFA1FF-5BA4-5901-8B89-D18F0947B105}.Release|x64.Build.0 = Release|x64
+		{942BE372-31A2-5545-A749-56CDBE874844}.Debug|x64.ActiveCfg = Debug|x64
+		{942BE372-31A2-5545-A749-56CDBE874844}.Debug|x64.Build.0 = Debug|x64
+		{942BE372-31A2-5545-A749-56CDBE874844}.Release|x64.ActiveCfg = Release|x64
+		{942BE372-31A2-5545-A749-56CDBE874844}.Release|x64.Build.0 = Release|x64
+		{99BF48C6-A495-54A1-9582-3AFC0EFC7846}.Debug|x64.ActiveCfg = Debug|x64
+		{99BF48C6-A495-54A1-9582-3AFC0EFC7846}.Debug|x64.Build.0 = Debug|x64
+		{99BF48C6-A495-54A1-9582-3AFC0EFC7846}.Release|x64.ActiveCfg = Release|x64
+		{99BF48C6-A495-54A1-9582-3AFC0EFC7846}.Release|x64.Build.0 = Release|x64
+		{906F9A1E-32C6-5444-8173-73B09324EBD7}.Debug|x64.ActiveCfg = Debug|x64
+		{906F9A1E-32C6-5444-8173-73B09324EBD7}.Debug|x64.Build.0 = Debug|x64
+		{906F9A1E-32C6-5444-8173-73B09324EBD7}.Release|x64.ActiveCfg = Release|x64
+		{906F9A1E-32C6-5444-8173-73B09324EBD7}.Release|x64.Build.0 = Release|x64
+		{9AA007E2-C977-51EC-9E3F-CEE19D286A8E}.Debug|x64.ActiveCfg = Debug|x64
+		{9AA007E2-C977-51EC-9E3F-CEE19D286A8E}.Debug|x64.Build.0 = Debug|x64
+		{9AA007E2-C977-51EC-9E3F-CEE19D286A8E}.Release|x64.ActiveCfg = Release|x64
+		{9AA007E2-C977-51EC-9E3F-CEE19D286A8E}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{BD025005-0CC5-4384-86AD-647DAA1BE668} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{398A6FD5-7612-4F36-9726-C667AB301409} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{D389420E-5F3A-440E-A0BE-A5F3A3FBAF63} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{B091DCD5-9A12-4E9A-8F12-301626668C20} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {29653820-5AC1-44C3-AC27-C548D8B0BBE9}
+	EndGlobalSection
+EndGlobal

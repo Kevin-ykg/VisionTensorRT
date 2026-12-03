@@ -1,0 +1,19 @@
+{
+  "tag": "v11.0",
+  "commit": "771d8efdf7f9d7b1eeb0864eb05d4dd8a7755bb5",
+  "files": {
+    "NvInfer.h": "69d02b131949137035ccd86f7a20d2d235e6946972763daea3bcf7c7bff455ed",
+    "NvInferImpl.h": "666efdb76bf9d0e8160e06010a89756f507d93a416bdb5f96a9a4f2a6caa9ded",
+    "NvInferLegacyDims.h": "3e10fe5b85545f2e956e6935271badf0b1c72553b698000a61d46d69c5d53030",
+    "NvInferPlugin.h": "b3290404a076f3492dc627ffdfc3b1fa803ea0eccc49f23986d645a2d23a63c7",
+    "NvInferPluginBase.h": "759f354754e64bf4d1e68d7df796c155c46f8a27541bf1912ba13e79a5a26fc2",
+    "NvInferPluginUtils.h": "106692e986b690fd2b3c26f8dab5caa8027b4d3cca6ce6006c5351392f1bded4",
+    "NvInferRuntime.h": "1a0692924bb6b28b9662fdfd58c09e911b06bcbfbba1915514d67daa5406058e",
+    "NvInferRuntimeBase.h": "ec38759dbf8a5538c4cd30890f1764658bc2dcec87e95ac18148e476cbe1671b",
+    "NvInferRuntimeCommon.h": "eff4c0251cb4813bbc7fe34c6b28fdb6c08734c27ae53b07974d2557bf1431be",
+    "NvInferRuntimePlugin.h": "d4db4236da9c03e543949247a75478b5ce68fc84eb30cd15b35081b94c8d8391",
+    "NvInferVersion.h": "7b022dfc68a640230c07adbb6a40437d1549583e06c1f919cedea207f2d04ef5",
+    "NvOnnxConfig.h": "a36f12c8115152f4cec674ab414a3029fcde9871b6ccf33d4f95fb49f1f4fc7a",
+    "NvOnnxParser.h": "3c3766d0d9ee5c43887f404513243c376cdb9bf97bde29920a01e71e7e19239f"
+  }
+}

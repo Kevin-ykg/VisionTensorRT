@@ -1,0 +1,8 @@
+[
+  {
+    "Name": "Vision Studio",
+    "Projects": [
+      { "Path": "src\\VisionWpf\\VisionWpf.csproj", "Action": "Start" }
+    ]
+  }
+]

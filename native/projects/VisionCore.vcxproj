@@ -1,0 +1,85 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+    <ItemGroup Label="ProjectConfigurations">
+        <ProjectConfiguration Include="Debug|x64">
+            <Configuration>Debug</Configuration>
+            <Platform>x64</Platform>
+        </ProjectConfiguration>
+        <ProjectConfiguration Include="Release|x64">
+            <Configuration>Release</Configuration>
+            <Platform>x64</Platform>
+        </ProjectConfiguration>
+    </ItemGroup>
+    <PropertyGroup Label="Globals">
+        <ProjectGuid>{933FF8AC-DF07-58B4-A1FC-A12F8F8B0A20}</ProjectGuid>
+        <Keyword>Win32Proj</Keyword>
+        <RootNamespace>VisionCore</RootNamespace>
+        <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+    <PropertyGroup Label="Configuration">
+        <ConfigurationType>StaticLibrary</ConfigurationType>
+        <PlatformToolset Condition="'$(PlatformToolset)' == '' and '$(VisualStudioVersion)' == '18.0'">v145</PlatformToolset>
+        <PlatformToolset Condition="'$(PlatformToolset)' == ''">v143</PlatformToolset>
+        <CharacterSet>Unicode</CharacterSet>
+        <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
+        <UseDebugLibraries Condition="'$(Configuration)' == 'Release'">false</UseDebugLibraries>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+    <ImportGroup Label="PropertySheets">
+        <Import Project="..\VisionNative.Dependencies.props" />
+        <Import Project="..\VisionNative.Local.props" Condition="Exists('..\VisionNative.Local.props')" />
+    </ImportGroup>
+    <PropertyGroup>
+        <OutDir>$(ProjectDir)..\bin\$(Platform)\$(Configuration)\</OutDir>
+        <IntDir>$(ProjectDir)..\obj\VisionCore\$(Platform)\$(Configuration)\</IntDir>
+        <TargetName>VisionCore</TargetName>
+    </PropertyGroup>
+    <ItemDefinitionGroup>
+        <ClCompile>
+            <WarningLevel>Level4</WarningLevel>
+            <LanguageStandard>stdcpp17</LanguageStandard>
+            <ExceptionHandling>Sync</ExceptionHandling>
+            <PrecompiledHeader>NotUsing</PrecompiledHeader>
+            <AdditionalIncludeDirectories>$(ProjectDir)..\include;$(TensorRtIncludeDir);$(CudaToolkitDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+            <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+            <AdditionalOptions>/utf-8 /FC %(AdditionalOptions)</AdditionalOptions>
+            <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+        </ClCompile>
+        <ResourceCompile>
+            <AdditionalIncludeDirectories>$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+        </ResourceCompile>
+    </ItemDefinitionGroup>
+    <ItemDefinitionGroup Condition="'$(Configuration)' == 'Debug'">
+        <ClCompile>
+            <Optimization>Disabled</Optimization>
+            <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+            <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+            <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+        </ClCompile>
+    </ItemDefinitionGroup>
+    <ItemDefinitionGroup Condition="'$(Configuration)' == 'Release'">
+        <ClCompile>
+            <Optimization>MaxSpeed</Optimization>
+            <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+            <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+        </ClCompile>
+    </ItemDefinitionGroup>
+    <ItemGroup>
+        <ClCompile Include="..\src\core\TensorRtEngine.cpp" />
+        <ClCompile Include="..\src\core\TaskData.cpp" />
+        <ClCompile Include="..\src\rendering\Canvas.cpp" />
+        <ClCompile Include="..\src\rendering\RenderValidation.cpp" />
+    </ItemGroup>
+    <ItemGroup>
+        <ClInclude Include="..\src\core\TensorRtEngine.hpp" />
+        <ClInclude Include="..\src\core\TaskData.hpp" />
+        <ClInclude Include="..\src\rendering\Canvas.hpp" />
+        <ClInclude Include="..\src\core\CudaResources.hpp" />
+        <ClInclude Include="..\src\tasks\YoloTask.hpp" />
+    </ItemGroup>
+    <Target Name="CheckVisionNativeDependencies" BeforeTargets="PrepareForBuild">
+        <Error Condition="!Exists('$(CudaToolkitDir)\include\cuda.h')" Text="CUDA Toolkit not found. Set CUDA_PATH or CudaToolkitDir in VisionNative.Local.props." />
+        <Error Condition="!Exists('$(TensorRtIncludeDir)\NvInferRuntime.h')" Text="TensorRT headers not found. Run tools/bootstrap_headers.py or set TensorRtIncludeDir." />
+    </Target>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

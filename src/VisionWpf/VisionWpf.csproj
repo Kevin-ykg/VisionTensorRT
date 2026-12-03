@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <UseWPF>true</UseWPF>
+        <AssemblyName>VisionStudio</AssemblyName>
+        <ApplicationIcon>Assets/YoloVision.ico</ApplicationIcon>
+    </PropertyGroup>
+    <ItemGroup>
+        <Resource Include="Assets/YoloVision.ico" />
+        <ProjectReference Include="../VisionSdk/VisionSdk.csproj" />
+        <PackageReference Include="OpenCvSharp4.Windows" Version="4.9.0.20240103" />
+    </ItemGroup>
+    <Import Project="../../build/VisionNative.targets" />
+</Project>

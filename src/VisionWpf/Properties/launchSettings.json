@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Vision Studio (C# + C++)": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    }
+  }
+}

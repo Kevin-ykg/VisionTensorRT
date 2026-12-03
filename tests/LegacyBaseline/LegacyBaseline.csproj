@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <UseWindowsForms>true</UseWindowsForms>
+        <WarningLevel>0</WarningLevel>
+        <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    </PropertyGroup>
+    <ItemGroup>
+        <Compile Include="../../../UltralyticsYOLO11/YOLO11-*.cs" Link="Legacy/%(Filename)%(Extension)" />
+        <PackageReference Include="Microsoft.ML.OnnxRuntime.DirectML" Version="1.19.2" />
+        <PackageReference Include="OpenCvSharp4.Windows" Version="4.9.0.20240103" />
+        <PackageReference Include="OpenCvSharp4.Extensions" Version="4.9.0.20240103" />
+    </ItemGroup>
+</Project>

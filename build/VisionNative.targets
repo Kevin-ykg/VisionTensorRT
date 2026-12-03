@@ -1,0 +1,15 @@
+<Project>
+    <PropertyGroup>
+        <VisionNativeRoot>$(MSBuildThisFileDirectory)..\native\</VisionNativeRoot>
+        <VisionNativeOutput>$(VisionNativeRoot)bin\x64\$(Configuration)\</VisionNativeOutput>
+    </PropertyGroup>
+    <!-- 统一原生项目依赖与交付：只复制同一 Configuration 的 DLL/PDB，避免 Debug/Release 混载。 -->
+    <ItemGroup>
+        <ProjectReference Include="$(VisionNativeRoot)VisionNative.vcxproj" ReferenceOutputAssembly="false" Private="false">
+            <SetPlatform>Platform=x64</SetPlatform>
+            <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
+        </ProjectReference>
+        <None Include="$(VisionNativeOutput)VisionNative.dll" Link="VisionNative.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+        <None Include="$(VisionNativeOutput)VisionNative.pdb" Link="VisionNative.pdb" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+    </ItemGroup>
+</Project>

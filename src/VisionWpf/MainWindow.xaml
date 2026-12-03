@@ -1,0 +1,318 @@
+<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:VisionWpf"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="VisionWpf.MainWindow"
+    mc:Ignorable="d"
+    d:DesignWidth="1320"
+    d:DesignHeight="850"
+    d:DataContext="{d:DesignInstance Type=local:DesignMainViewModel, IsDesignTimeCreatable=True}"
+    Title="Vision Studio · TensorRT"
+    Icon="Assets/YoloVision.ico"
+    Width="1320"
+    Height="850"
+    MinWidth="980"
+    MinHeight="660"
+    Background="#0D1625"
+    FontFamily="Microsoft YaHei UI"
+    WindowStartupLocation="CenterScreen">
+    <!-- 窗口尺寸单位 DIP；交互布局在本文件，通用控件外观在 Styles/Controls.xaml。 -->
+    <Window.Resources>
+        <ResourceDictionary Source="Assets/YoloVision.xaml" />
+    </Window.Resources>
+    <Grid Margin="28" Background="#0D1625">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="72" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="36" />
+        </Grid.RowDefinitions>
+        <Grid>
+            <!-- 标题中的矢量图可直接编辑；窗口/任务栏图标使用同源 ICO。 -->
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{StaticResource YoloVisionIcon}" Width="52" Height="52" Margin="0,0,14,14" />
+                <StackPanel>
+                    <TextBlock Text="VISION STUDIO" FontSize="25" FontWeight="SemiBold" />
+                    <TextBlock
+                        Text="YOLO · 检测 / 分类 / 分割 / 关键点 / 旋转框"
+                        Style="{StaticResource Muted}"
+                        Margin="0,7,0,0" />
+                </StackPanel>
+            </StackPanel>
+            <Border
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Background="#163A36"
+                CornerRadius="14"
+                Padding="14,7">
+                <TextBlock Text="NVIDIA · TensorRT" Foreground="#7CE8CF" FontSize="12" />
+            </Border>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="270" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <!-- 左侧仅绑定输入和模型设置；真正的耗时工作通过 ViewModel 命令进入后台。 -->
+            <Border Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="20">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="模型" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12" />
+                        <ComboBox
+                            ItemsSource="{Binding Models}"
+                            SelectedItem="{Binding SelectedModel}"
+                            IsEnabled="{Binding CanChange}"
+                            Padding="7">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel ToolTip="{Binding Path}">
+                                        <TextBlock
+                                            Text="{Binding Name}"
+                                            Foreground="#172337"
+                                            TextTrimming="CharacterEllipsis" />
+                                        <TextBlock
+                                            Text="{Binding Summary}"
+                                            Foreground="#435773"
+                                            FontSize="11"
+                                            Margin="0,3,0,0" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock
+                            Text="{Binding ModelCatalogText}"
+                            Style="{StaticResource Muted}"
+                            TextWrapping="Wrap"
+                            Margin="0,7,0,0" />
+                        <Button Content="刷新模型列表" Command="{Binding RefreshModelsCommand}" Padding="8,5" />
+                        <Button Content="加载选中模型" Command="{Binding LoadCommand}" Background="#287E71" />
+                        <Button Content="选择模型说明文件…" Command="{Binding BrowseModelCommand}" />
+                        <TextBlock
+                            Text="{Binding ModelDescription}"
+                            TextWrapping="Wrap"
+                            Style="{StaticResource Muted}"
+                            Margin="0,10,0,12" />
+                        <Border Height="1" Background="#304057" Margin="0,0,0,12" />
+                        <TextBlock Text="输入" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8" />
+                        <TextBlock Text="视频每批帧数（Batch）" Style="{StaticResource Muted}" Margin="0,4,0,6" />
+                        <ComboBox
+                            ItemsSource="{Binding BatchSizes}"
+                            SelectedItem="{Binding SelectedBatchSize}"
+                            IsEnabled="{Binding CanChange}"
+                            Padding="7"
+                            Foreground="#172337">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" Foreground="#172337" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock
+                            Text="可选范围由 engine 决定。更大 batch 不保证单帧延迟更低。"
+                            Style="{StaticResource Muted}"
+                            TextWrapping="Wrap"
+                            Margin="0,6,0,8" />
+                        <CheckBox
+                            Content="单图低延迟（增加待机功耗）"
+                            IsChecked="{Binding EnableLowLatency}"
+                            IsEnabled="{Binding CanChange}"
+                            Foreground="#E7EEF7"
+                            Margin="0,4,0,0"
+                            ToolTip="{Binding LowLatencyHint}" />
+                        <CheckBox
+                            Content="保留结果用于保存"
+                            IsChecked="{Binding EnableResultSaving}"
+                            IsEnabled="{Binding CanChange}"
+                            Foreground="#E7EEF7"
+                            Margin="0,8,0,4"
+                            ToolTip="{Binding ResultSavingHint}" />
+                        <Button Content="打开图片" Command="{Binding ImageCommand}" />
+                        <Button Content="打开视频" Command="{Binding VideoCommand}" />
+                        <Button Content="停止处理" Command="{Binding StopCommand}" Background="#713944" />
+                        <TextBlock
+                            Text="{Binding SaveDescription}"
+                            Style="{StaticResource Muted}"
+                            TextWrapping="Wrap"
+                            Margin="0,6,0,0" />
+                        <TextBlock
+                            Text="{Binding SourceName}"
+                            TextWrapping="Wrap"
+                            Style="{StaticResource Muted}"
+                            Margin="0,8,0,20" />
+                        <Border Height="1" Background="#304057" Margin="0,0,0,20" />
+                        <TextBlock Text="推理参数" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,16" />
+                        <TextBlock Text="{Binding Confidence, StringFormat=置信度  {0:F2}}" />
+                        <Slider
+                            Minimum="0.01"
+                            Maximum="0.99"
+                            Value="{Binding Confidence}"
+                            IsEnabled="{Binding CanChange}"
+                            Margin="0,10,0,16" />
+                        <TextBlock Text="{Binding IoU, StringFormat=IoU 阈值  {0:F2}}" />
+                        <Slider
+                            Minimum="0.05"
+                            Maximum="0.95"
+                            Value="{Binding IoU}"
+                            IsEnabled="{Binding CanChange}"
+                            Margin="0,10,0,16" />
+                        <TextBlock
+                            Text="参数在下一次图片或视频处理时生效。分类按置信度排序，不使用 NMS。"
+                            TextWrapping="Wrap"
+                            Style="{StaticResource Muted}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="16" />
+                    <RowDefinition Height="104" />
+                    <RowDefinition Height="16" />
+                    <RowDefinition Height="135" />
+                </Grid.RowDefinitions>
+                <Border Background="#080F1A" CornerRadius="12" ClipToBounds="True">
+                    <Grid>
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Visibility="{Binding EmptyVisibility}">
+                            <TextBlock Text="从一张图片开始" FontSize="24" HorizontalAlignment="Center" />
+                            <TextBlock
+                                Text="加载模型后，打开图片或视频查看推理结果"
+                                Style="{StaticResource Muted}"
+                                Margin="0,12,0,0" />
+                        </StackPanel>
+                        <local:PredictionView x:Name="ImageViewer" Frame="{Binding Frame}" />
+                        <!-- FPS 是完整视频管线吞吐率；下方毫秒卡片只统计各算法阶段。 -->
+                        <Border
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Background="#E6172337"
+                            CornerRadius="8"
+                            Padding="12,8"
+                            Margin="12"
+                            IsHitTestVisible="False">
+                            <StackPanel>
+                                <TextBlock
+                                    Text="{Binding VideoFpsText}"
+                                    Foreground="#7CE8CF"
+                                    FontWeight="SemiBold"
+                                    FontSize="16" />
+                                <TextBlock
+                                    Text="{Binding VideoProgressText}"
+                                    Style="{StaticResource Muted}"
+                                    Margin="0,4,0,0" />
+                                <TextBlock
+                                    Text="{Binding BatchTimingText}"
+                                    Style="{StaticResource Muted}"
+                                    Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <Border
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Bottom"
+                            Background="#E6172337"
+                            CornerRadius="8"
+                            Padding="10,2"
+                            Margin="12">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Text="滚轮缩放 · 左键拖动"
+                                    Style="{StaticResource Muted}"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,12,0"
+                                    IsHitTestVisible="False" />
+                                <Button
+                                    Content="适应窗口"
+                                    Click="OnFitImageClick"
+                                    Padding="10,5"
+                                    Margin="0,4"
+                                    ToolTip="重置缩放和移动位置" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+                <UniformGrid Grid.Row="2" Columns="4">
+                    <Border
+                        Background="{StaticResource PanelBrush}"
+                        CornerRadius="9"
+                        Padding="16"
+                        Margin="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock Text="前处理 · 整批" Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding PreprocessText}" FontSize="23" Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Border
+                        Background="{StaticResource PanelBrush}"
+                        CornerRadius="9"
+                        Padding="16"
+                        Margin="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock Text="TensorRT · 整批" Style="{StaticResource Muted}" />
+                            <TextBlock
+                                Text="{Binding InferenceText}"
+                                FontSize="23"
+                                Foreground="#7CE8CF"
+                                Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Border
+                        Background="{StaticResource PanelBrush}"
+                        CornerRadius="9"
+                        Padding="16"
+                        Margin="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock Text="后处理 / 调度 · 整批" Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding PostprocessText}" FontSize="23" Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource PanelBrush}" CornerRadius="9" Padding="16">
+                        <StackPanel>
+                            <TextBlock Text="SDK 整批耗时" Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding TotalText}" FontSize="23" Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+                <Border Grid.Row="4" Background="{StaticResource PanelBrush}" CornerRadius="9" Padding="16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="28" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <DockPanel LastChildFill="True">
+                            <Button
+                                DockPanel.Dock="Right"
+                                Content="保存结果…"
+                                Command="{Binding SaveCommand}"
+                                Background="#287E71"
+                                Padding="12,3"
+                                Margin="8,0,0,2"
+                                ToolTip="{Binding SaveDescription}" />
+                            <TextBlock
+                                Text="{Binding ResultTitle}"
+                                FontWeight="SemiBold"
+                                VerticalAlignment="Center" />
+                        </DockPanel>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                            <TextBlock
+                                Text="{Binding ResultText}"
+                                TextWrapping="Wrap"
+                                Foreground="#B7C9DC"
+                                FontSize="13" />
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+        <TextBlock
+            Grid.Row="2"
+            Text="{Binding Status}"
+            VerticalAlignment="Bottom"
+            Style="{StaticResource Muted}"
+            TextTrimming="CharacterEllipsis"
+            ToolTip="{Binding Status}" />
+    </Grid>
+</Window>

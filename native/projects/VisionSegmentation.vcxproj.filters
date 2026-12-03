@@ -1,0 +1,15 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+    <ItemGroup>
+        <Filter Include="Source Files" />
+        <Filter Include="Resources" />
+        <Filter Include="Header Files" />
+    </ItemGroup>
+    <ItemGroup>
+        <ClCompile Include="..\src\tasks\SegmentationTask.cpp">
+            <Filter>Source Files</Filter>
+        </ClCompile>
+        <ClInclude Include="..\src\tasks\SegmentationTask.hpp">
+            <Filter>Header Files</Filter>
+        </ClInclude>
+    </ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../../src/VisionSdk/VisionSdk.csproj" />
+        <!-- 直接编译生产计时类：可控时间测试无需 GPU、视频设备或 WPF Dispatcher。 -->
+        <Compile Include="../../src/VisionWpf/VideoFrameRateMeter.cs" Link="VideoFrameRateMeter.cs" />
+        <Compile Include="../../src/VisionWpf/ModelCatalog.cs" Link="ModelCatalog.cs" />
+        <Compile Include="../../src/VisionWpf/ImageViewport.cs" Link="ImageViewport.cs" />
+        <Compile Include="../../src/VisionWpf/ResultSession.cs" Link="ResultSession.cs" />
+        <Compile Include="../../src/VisionWpf/ResultSession.Json.cs" Link="ResultSession.Json.cs" />
+        <Compile Include="../../src/VisionWpf/ResultFrameWriter.cs" Link="ResultFrameWriter.cs" />
+        <Compile Include="../../src/VisionWpf/IdleInferenceWarmup.cs" Link="IdleInferenceWarmup.cs" />
+        <Compile Include="../../src/VisionWpf/ResultFileExport.cs" Link="ResultFileExport.cs" />
+        <PackageReference Include="OpenCvSharp4.Windows" Version="4.9.0.20240103" />
+    </ItemGroup>
+</Project>
