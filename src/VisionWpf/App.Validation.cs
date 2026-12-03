@@ -5,6 +5,12 @@ public partial class App
     /// <summary>只分发显式验证参数；返回 true 表示验证分支已负责应用关闭，普通启动不执行这些场景。</summary>
     private async Task<bool> TryRunValidationAsync(string[] args)
     {
+        if (args.Length == 10 && args[0] == "--image-tiles-smoke")
+        {
+            await RunImageTileChecksAsync(args);
+            return true;
+        }
+
         if (args.Length == 5 && args[0] == "--image-latency-smoke")
         {
             await RunImageLatencyChecksAsync(args);

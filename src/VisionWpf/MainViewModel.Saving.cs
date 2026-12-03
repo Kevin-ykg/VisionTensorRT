@@ -80,13 +80,14 @@ public sealed partial class MainViewModel
         VisionModel current,
         InferenceOptions options,
         bool retainResults,
-        double fps = 0)
+        double fps = 0,
+        ImageTileSummary? tiles = null)
     {
         currentResultSavingEnabled = retainResults;
         hasProcessedInput = true;
         // 旧会话已在 UI 线程清理；视频 Append 交由唯一后台消费者，Finish 必须等待消费者退出。
         resultSession = retainResults
-            ? new ResultSession(Path.Combine(root, "artifacts", "result-cache"), path, video, current.Contract, options, fps)
+            ? new ResultSession(Path.Combine(root, "artifacts", "result-cache"), path, video, current.Contract, options, fps, tiles)
             : null;
     }
 

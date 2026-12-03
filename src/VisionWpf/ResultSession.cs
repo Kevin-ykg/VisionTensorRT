@@ -13,9 +13,11 @@ namespace VisionWpf;
 internal sealed partial class ResultSession : IDisposable
 {
     private readonly string directory;
+    private readonly ImageTileSummary? tiles;
     private FileStream? jsonFile;
     private Utf8JsonWriter? json;
     private VideoWriter? video;
+    private BgrImage? pendingImage;
     private bool finished, appendFailed;
     // width/height 是原图像素；encoded 尺寸只为 MP4 在右/下补齐到偶数，不改变 JSON 坐标。
     private int width, height, encodedWidth, encodedHeight;
@@ -47,9 +49,11 @@ internal sealed partial class ResultSession : IDisposable
         bool isVideo,
         ModelContract model,
         InferenceOptions options,
-        double sourceFps = 0)
+        double sourceFps = 0,
+        ImageTileSummary? tiles = null)
     {
         SourcePath = Path.GetFullPath(sourcePath);
+        this.tiles = tiles;
         IsVideo = isVideo;
         UsedFallbackFps = isVideo && (!double.IsFinite(sourceFps) || sourceFps <= 0);
         PlaybackFps = isVideo ? UsedFallbackFps ? 25 : sourceFps : 0;
@@ -120,12 +124,14 @@ internal sealed partial class ResultSession : IDisposable
                     video!.Write(padded);
                 }
             }
+            else if (tiles is not null)
+            {
+                // 切片结果保留独立标注像素，第一次另存为时再压缩 PNG。
+                pendingImage = image;
+            }
             else
             {
-                // ImEncode + .NET 文件 API 支持中文路径；PNG 无损保留原图尺寸。
-                if (!Cv2.ImEncode(".png", mat, out byte[] bytes))
-                    throw new IOException("PNG 编码失败。");
-                File.WriteAllBytes(MediaPath, bytes);
+                WriteImage(mat);
             }
 
             AppendJson(prediction, batchIndex, submittedBatch, validImages);
@@ -190,13 +196,28 @@ internal sealed partial class ResultSession : IDisposable
                 throw new IOException("保存位置不能覆盖输入素材或内部结果缓存，请另选文件名。");
         }
 
+        if (pendingImage is { } image)
+        {
+            using var mat = new Mat(image.Height, image.Width, MatType.CV_8UC3, image.Pixels, image.Stride);
+            WriteImage(mat);
+            pendingImage = null;
+        }
         ResultFileExport.CopyPair(MediaPath, JsonPath, path, overwrite);
+    }
+
+    private void WriteImage(Mat mat)
+    {
+        // ImEncode + .NET 文件 API 支持中文路径，PNG 无损保留原图尺寸。
+        if (!Cv2.ImEncode(".png", mat, out byte[] bytes))
+            throw new IOException("PNG 编码失败。");
+        File.WriteAllBytes(MediaPath, bytes);
     }
 
     /// <summary>关闭仍存活的文件/编码器，只删除本实例创建的文件；外部占用导致的清理失败不阻止退出。</summary>
     public void Dispose()
     {
         IsReady = false;
+        pendingImage = null;
         video?.Dispose();
         video = null;
         json?.Dispose();

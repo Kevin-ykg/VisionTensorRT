@@ -88,6 +88,7 @@ public sealed partial class MainViewModel
     private async Task ProcessMediaFileAsync(string path, bool video, CancellationToken token, int frameLimit = int.MaxValue)
     {
         var response = Stopwatch.StartNew();
+        var tileSettings = video ? null : SnapshotImageTileSettings();
         SetBusy(true); // 先阻止新的后台提交，再等待已在途的一轮；不靠 SDK 锁把等待藏起来。
         var waiting = Stopwatch.StartNew();
         if (idleWarmup is not null)
@@ -112,7 +113,10 @@ public sealed partial class MainViewModel
             using var image = Cv2.ImDecode(File.ReadAllBytes(path), ImreadModes.Color);
             if (image.Empty())
                 throw new InvalidDataException("无法解码图片。");
-            await PresentAsync(image, current, options, token, path, retainResults);
+            if (tileSettings is null)
+                await PresentAsync(image, current, options, token, path, retainResults);
+            else
+                await PresentTiledImageAsync(image, current, options, token, path, retainResults, tileSettings, batchSize);
         }, token);
         if (!video)
         {
@@ -126,6 +130,8 @@ public sealed partial class MainViewModel
         Status = !retainResults
             ? "处理完成（仅预览）。如需保存，请开启“保留结果用于保存”后重新处理。"
             : video ? "视频处理完成，可保存 MP4 和逐帧 JSON。" : "图片处理完成，可保存 PNG 和 JSON。";
+        if (!video && Frame?.Tiles is { InputsAtDetectionLimit: > 0 } summary)
+            Status += $" 有 {summary.InputsAtDetectionLimit} 个图像输入达到每图 {options.MaxDetections} 项上限，可能还有目标。";
     }
 
     /// <summary>不重新加载模型的重复单图验证入口；与“打开图片”调用同一处理函数。</summary>

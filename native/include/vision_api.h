@@ -99,7 +99,9 @@ extern "C"
 
     // labels: 按 class_id 排列的 UTF-16 NUL 分隔字符串块，label_chars 含末尾 NUL。
     // destination_stride 必须 >= width*3 且为 4 的倍数，容量 >= stride*height。
-    // 输入/输出缓冲区不得重叠；所有指针在同步调用返回前保持有效。
+    // version 1 复制源图再绘制全部标注，输入输出不得重叠。
+    // version 2/3 要求输入输出同一缓冲区且 stride 相同，分别原位绘制分割掩膜与矢量标注。
+    // 所有指针在同步调用返回前保持有效。
     VT_API int VT_CALL vt_generate_image(void *handle, const uint8_t *bgr, int width, int height, int stride,
                                          const VtResult *result, const wchar_t *labels, int label_chars,
                                          const VtSkeletonEdge *edges, int edge_count,

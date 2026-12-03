@@ -10,6 +10,9 @@
         <Compile Include="../../src/VisionWpf/ImageViewport.cs" Link="ImageViewport.cs" />
         <Compile Include="../../src/VisionWpf/ResultSession.cs" Link="ResultSession.cs" />
         <Compile Include="../../src/VisionWpf/ResultSession.Json.cs" Link="ResultSession.Json.cs" />
+        <Compile Include="../../src/VisionWpf/ImageTileGrid.cs" Link="ImageTileGrid.cs" />
+        <Compile Include="../../src/VisionWpf/ImageTileMerger.cs" Link="ImageTileMerger.cs" />
+        <Compile Include="../../src/VisionWpf/ImageTileMerger.Context.cs" Link="ImageTileMerger.Context.cs" />
         <Compile Include="../../src/VisionWpf/ResultFrameWriter.cs" Link="ResultFrameWriter.cs" />
         <Compile Include="../../src/VisionWpf/IdleInferenceWarmup.cs" Link="IdleInferenceWarmup.cs" />
         <Compile Include="../../src/VisionWpf/ResultFileExport.cs" Link="ResultFileExport.cs" />

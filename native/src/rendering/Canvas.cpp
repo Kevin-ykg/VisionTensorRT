@@ -40,14 +40,15 @@ namespace vision
     Canvas::Canvas(const RenderRequest &request) : request_(request)
     {
         // 输入可有行填充；输出行按 GDI+ 要求对齐到 4 字节，不修改源图。
-        for (int y = 0; y < request.image.height; ++y)
-        {
-            auto *row = request.destination + size_t(y) * request.destinationStride;
-            std::memcpy(row, request.image.pixels + size_t(y) * request.image.stride,
-                        size_t(request.image.width) * 3);
-            std::memset(row + request.image.width * 3, 0,
-                        request.destinationStride - request.image.width * 3);
-        }
+        if (request.options.version == 1)
+            for (int y = 0; y < request.image.height; ++y)
+            {
+                auto *row = request.destination + size_t(y) * request.destinationStride;
+                std::memcpy(row, request.image.pixels + size_t(y) * request.image.stride,
+                            size_t(request.image.width) * 3);
+                std::memset(row + request.image.width * 3, 0,
+                            request.destinationStride - request.image.width * 3);
+            }
         int start = 0;
         for (int i = 0; i < request.labelChars; ++i)
             if (request.labels[i] == 0)

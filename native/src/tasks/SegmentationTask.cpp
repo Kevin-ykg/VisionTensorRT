@@ -164,8 +164,11 @@ namespace vision
     {
         // 绘图独立于 Detect，可以用旧 Prediction 重绘，无需重新推理。
         Canvas canvas(request); // 掩膜先混合到原图，再绘制边框和文字。
-        for (int i = 0; i < request.result.count; ++i)
-            canvas.Mask(request.result.objects[i]);
+        if (request.options.version != 3)
+            for (int i = 0; i < request.result.count; ++i)
+                canvas.Mask(request.result.objects[i]);
+        if (request.options.version == 2)
+            return;
         for (int i = 0; i < request.result.count; ++i)
         {
             const auto &object = request.result.objects[i];

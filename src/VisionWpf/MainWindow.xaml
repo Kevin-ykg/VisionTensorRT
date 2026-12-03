@@ -96,7 +96,7 @@
                             Margin="0,10,0,12" />
                         <Border Height="1" Background="#304057" Margin="0,0,0,12" />
                         <TextBlock Text="输入" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8" />
-                        <TextBlock Text="视频每批帧数（Batch）" Style="{StaticResource Muted}" Margin="0,4,0,6" />
+                        <TextBlock Text="每批数量（视频帧 / 图片切片）" Style="{StaticResource Muted}" Margin="0,4,0,6" />
                         <ComboBox
                             ItemsSource="{Binding BatchSizes}"
                             SelectedItem="{Binding SelectedBatchSize}"
@@ -128,9 +128,49 @@
                             Foreground="#E7EEF7"
                             Margin="0,8,0,4"
                             ToolTip="{Binding ResultSavingHint}" />
+                        <CheckBox Content="图片切片推理" IsChecked="{Binding EnableImageTiles}"
+                                  IsEnabled="{Binding CanConfigureImageTiles}" Margin="0,8,0,4"
+                                  ToolTip="适用于普通检测、旋转框、实例分割和姿态估计。" />
                         <Button Content="打开图片" Command="{Binding ImageCommand}" />
-                        <Button Content="打开视频" Command="{Binding VideoCommand}" />
+                        <Button Content="重新推理当前图片" Command="{Binding RetryImageCommand}" />
                         <Button Content="停止处理" Command="{Binding StopCommand}" Background="#713944" />
+                        <StackPanel IsEnabled="{Binding CanEditImageTileSizes}">
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding EnableImageTiles}" Value="True" />
+                                                <Condition Binding="{Binding SupportsImageTiles}" Value="True" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <UniformGrid Columns="2" Margin="0,4,0,8">
+                                <StackPanel Margin="0,0,6,6">
+                                    <TextBlock Text="切片宽（像素）" Style="{StaticResource Muted}" />
+                                    <TextBox Text="{Binding TileWidth, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,6">
+                                    <TextBlock Text="切片高（像素）" Style="{StaticResource Muted}" />
+                                    <TextBox Text="{Binding TileHeight, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,6,0">
+                                    <TextBlock Text="水平重叠（像素）" Style="{StaticResource Muted}" />
+                                    <TextBox Text="{Binding TileOverlapX, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="垂直重叠（像素）" Style="{StaticResource Muted}" />
+                                    <TextBox Text="{Binding TileOverlapY, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </UniformGrid>
+                            <CheckBox Content="整图补检" IsChecked="{Binding IncludeFullImage}"
+                                      ToolTip="多片时额外推理整图，帮助找回横跨多个切片的大目标。" Margin="0,0,0,4" />
+                        </StackPanel>
+                        <Button Content="打开视频" Command="{Binding VideoCommand}" />
                         <TextBlock
                             Text="{Binding SaveDescription}"
                             Style="{StaticResource Muted}"
@@ -241,7 +281,7 @@
                         Padding="16"
                         Margin="0,0,8,0">
                         <StackPanel>
-                            <TextBlock Text="前处理 · 整批" Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding TimingScopeLabel, StringFormat='前处理 · {0}'}" Style="{StaticResource Muted}" />
                             <TextBlock Text="{Binding PreprocessText}" FontSize="23" Margin="0,10,0,0" />
                         </StackPanel>
                     </Border>
@@ -251,7 +291,7 @@
                         Padding="16"
                         Margin="0,0,8,0">
                         <StackPanel>
-                            <TextBlock Text="TensorRT · 整批" Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding TimingScopeLabel, StringFormat='TensorRT · {0}'}" Style="{StaticResource Muted}" />
                             <TextBlock
                                 Text="{Binding InferenceText}"
                                 FontSize="23"
@@ -265,13 +305,13 @@
                         Padding="16"
                         Margin="0,0,8,0">
                         <StackPanel>
-                            <TextBlock Text="后处理 / 调度 · 整批" Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding TimingScopeLabel, StringFormat='后处理 / 调度 · {0}'}" Style="{StaticResource Muted}" />
                             <TextBlock Text="{Binding PostprocessText}" FontSize="23" Margin="0,10,0,0" />
                         </StackPanel>
                     </Border>
                     <Border Background="{StaticResource PanelBrush}" CornerRadius="9" Padding="16">
                         <StackPanel>
-                            <TextBlock Text="SDK 整批耗时" Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding TimingScopeLabel, StringFormat='SDK 耗时 · {0}'}" Style="{StaticResource Muted}" />
                             <TextBlock Text="{Binding TotalText}" FontSize="23" Margin="0,10,0,0" />
                         </StackPanel>
                     </Border>

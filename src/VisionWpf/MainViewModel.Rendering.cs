@@ -24,6 +24,7 @@ public sealed partial class MainViewModel
             Changed(nameof(ResultTitle));
             Changed(nameof(ResultText));
             Changed(nameof(BatchTimingText));
+            Changed(nameof(TimingScopeLabel));
         }
     }
 
@@ -37,11 +38,18 @@ public sealed partial class MainViewModel
 
     public string TotalText => Frame is null ? "—" : $"{Frame.Prediction.Timing.SdkTotalMs:F2} ms";
 
+    public string TimingScopeLabel => Frame?.Tiles is null ? "整批" : "各批合计";
+
     public string BatchTimingText => Frame is null
         ? "耗时按整批统计"
-
-
-                : $"整批 {Frame.BatchSize} 张 · 有效 {Frame.ValidImages} 张 · SDK 均摊 {Frame.Prediction.Timing.SdkTotalMs / Frame.ValidImages:F2} ms/张";
+        : Frame.Tiles is { } tiles
+            ? $"{Frame.Image.PixelWidth}×{Frame.Image.PixelHeight} · {tiles.Columns}×{tiles.Rows} · {tiles.TileCount} 片 · {tiles.BatchCount} 批"
+                + $"\n批次耗时合计 · 跨片合并 {tiles.MergeMs:F2} ms"
+                + (tiles.EndOverlapIncreases ? " · 末端重叠增大" : "")
+                + (tiles.IncludedFullImage ? " · 含整图补检" : "")
+                + (tiles.UsedOverview ? $" · 校准大目标 {tiles.ReconciledLargeObjects} 项" : "")
+                + (tiles.TileBatchSize < tiles.RequestedBatchSize && tiles.TileCount > 1 ? $" · 实际 Batch 上限 {tiles.TileBatchSize}" : "")
+            : $"整批 {Frame.BatchSize} 张 · 有效 {Frame.ValidImages} 张 · SDK 均摊 {Frame.Prediction.Timing.SdkTotalMs / Frame.ValidImages:F2} ms/张";
 
     public string ResultTitle => Frame is null ? "推理结果" : $"推理结果 · {Frame.Prediction.Objects.Count} 项";
 
@@ -109,11 +117,17 @@ public sealed partial class MainViewModel
         int batchSize,
         int validImages,
         int batchIndex,
-        ResultFrameWriter? writer = null)
+        ResultFrameWriter? writer = null,
+        ImageTileSummary? tiles = null)
     {
         token.ThrowIfCancellationRequested();
         // 每一项结果与对应原图配对；可视化仍在 C++ 的具体任务中执行。
-        var annotated = current.GenerateImage(mat.Data, mat.Width, mat.Height, checked((int)mat.Step()), prediction);
+        int stride = checked((int)mat.Step());
+        var annotated = tiles is null
+            ? current.GenerateImage(mat.Data, mat.Width, mat.Height, stride, prediction)
+            : current.GenerateImageGrouped(mat.Data, mat.Width, mat.Height, stride, prediction, token);
+        if (tiles is not null)
+            token.ThrowIfCancellationRequested();
         // GenerateImage 返回独立托管像素；队列不借用 Mat，不调用模型，可与下一批推理并行。
         // 成功入队后不再检查用户取消，保证已接收帧仍会交付 UI；停止时统一排空已入队帧。
         if (writer is not null)
@@ -130,8 +144,18 @@ public sealed partial class MainViewModel
             annotated.Pixels,
             annotated.Stride);
         bitmap.Freeze();
-        var display = new DisplayFrame(bitmap, prediction, batchSize, validImages);
+        var display = new DisplayFrame(bitmap, prediction, batchSize, validImages, tiles);
+        if (tiles is not null)
+        {
+            token.ThrowIfCancellationRequested();
+            resultSession?.Finish("completed");
+        }
         // 等待本帧交付 UI 后再读取下一帧，避免累积队列；BitmapSource 已冻结，可跨线程传递。
-        await Application.Current.Dispatcher.InvokeAsync(() => Frame = display);
+        await Application.Current.Dispatcher.InvokeAsync(() =>
+        {
+            if (tiles is not null)
+                token.ThrowIfCancellationRequested();
+            Frame = display;
+        });
     }
 }

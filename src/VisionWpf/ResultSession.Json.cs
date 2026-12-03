@@ -34,7 +34,14 @@ internal sealed partial class ResultSession
         json.WriteBoolean("includesMasks", false);
         json.WriteString(
             "timingScope",
-            "milliseconds per submitted batch; repeated in each frame of that batch; do not sum frame timings");
+            tiles is null
+                ? "milliseconds per submitted batch; repeated in each frame of that batch; do not sum frame timings"
+                : "milliseconds summed over actual inference batches; mergeMs reported separately in imageTiling");
+        if (tiles is not null)
+        {
+            json.WritePropertyName("imageTiling");
+            JsonSerializer.Serialize(json, tiles, JsonOptions);
+        }
         json.WritePropertyName("model");
         JsonSerializer.Serialize(json, model, JsonOptions);
         json.WritePropertyName("inferenceOptions");
@@ -74,7 +81,10 @@ internal sealed partial class ResultSession
                 }),
             prediction.Timing
         };
-        JsonSerializer.Serialize(
+        if (tiles is not null)
+            JsonSerializer.Serialize(json!, new { frameIndex = FrameCount, width, height, prediction = exportPrediction }, JsonOptions);
+        else
+            JsonSerializer.Serialize(
             json!,
             new
             {

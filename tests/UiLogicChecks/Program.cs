@@ -8,6 +8,7 @@ string root = args.Length == 1 ? Path.GetFullPath(args[0]) : Environment.Current
 string output = Environment.GetEnvironmentVariable("VISION_TEST_OUTPUT") ?? Path.Combine(root, "artifacts", "onboarding-20261013");
 Directory.CreateDirectory(output);
 int checks = 0;
+ImageTileChecks.Run(Check);
 
 // 累计通过的边界断言；失败携带具体场景说明。
 void Check(bool condition, string message)

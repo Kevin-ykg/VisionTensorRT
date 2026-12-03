@@ -16,10 +16,14 @@ namespace vision
                      destinationBytes = size_t(r.destinationStride) * r.image.height;
         require(source <= UINTPTR_MAX - sourceBytes && destination <= UINTPTR_MAX - destinationBytes,
                 "Image pointer overflow");
-        require(source + sourceBytes <= destination || destination + destinationBytes <= source,
-                "Render source/destination overlap");
         const auto &o = r.options;
-        require(o.size == sizeof(VtRenderOptions) && o.version == 1, "Render ABI mismatch");
+        require(o.size == sizeof(VtRenderOptions) && o.version >= 1 && o.version <= 3, "Render ABI mismatch");
+        if (o.version == 1)
+            require(source + sourceBytes <= destination || destination + destinationBytes <= source,
+                    "Render source/destination overlap");
+        else
+            require(source == destination && r.image.stride == r.destinationStride,
+                    "Overlay requires the same source and destination buffer");
         require(std::isfinite(o.line_width) && o.line_width > 0 && o.line_width <= 100 &&
                     std::isfinite(o.font_size) && o.font_size >= 1 && o.font_size <= 512,
                 "Invalid render line/font size");

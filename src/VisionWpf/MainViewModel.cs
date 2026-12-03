@@ -179,6 +179,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             await LoadAsync();
         }), () => CanChange);
         ImageCommand = new UiCommand(() => GuardAsync(() => OpenMediaAsync(false)), () => CanChange && model != null);
+        RetryImageCommand = new UiCommand(() => GuardAsync(() => StartMediaAsync(currentImagePath!, false)),
+            () => CanChange && model is not null && currentImagePath is not null);
         VideoCommand = new UiCommand(() => GuardAsync(() => OpenMediaAsync(true)), () => CanChange && model != null);
         SaveCommand = new UiCommand(() => GuardAsync(SaveAsync), () => CanSave);
         StopCommand = new UiCommand(() =>
@@ -214,6 +216,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         else
             idleWarmup?.Resume();
         Changed(nameof(CanChange));
+        Changed(nameof(CanConfigureImageTiles));
+        Changed(nameof(CanEditImageTileSizes));
         Changed(nameof(CanSave));
         Changed(nameof(SaveDescription));
         CommandManager.InvalidateRequerySuggested();
@@ -255,8 +259,15 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         };
         if (d.ShowDialog() != true)
             return;
+        await StartMediaAsync(d.FileName, video);
+    }
+
+    private async Task StartMediaAsync(string path, bool video)
+    {
+        if (!video)
+            currentImagePath = path;
         cancellation = new();
-        await ProcessMediaFileAsync(d.FileName, video, cancellation.Token);
+        await ProcessMediaFileAsync(path, video, cancellation.Token);
     }
 
     /// <summary>先取消并等待在途操作，再释放模型；不能在推理仍使用显存时 Dispose。</summary>

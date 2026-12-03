@@ -83,6 +83,7 @@ public sealed partial class MainViewModel
             await idleWarmup.DisposeAsync();
         model?.Dispose();
         model = next;
+        SetTileDefaults(next.Contract);
         InstallIdleWarmup(next);
         ClearResult();
         BatchSizes.Clear();

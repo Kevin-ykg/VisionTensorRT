@@ -14,6 +14,34 @@ public sealed partial class MainViewModel
         await ProcessImageSampleAsync(image);
     }
 
+    internal async Task LoadImageTestModelAsync(string manifest)
+    {
+        SelectModel(manifest);
+        try
+        {
+            await LoadAsync();
+        }
+        finally
+        {
+            SetBusy(false);
+        }
+    }
+
+    internal Task OpenImageForTestAsync(string path) => GuardAsync(() => StartMediaAsync(path, false));
+
+    internal Task RetryImageForTestAsync() => GuardAsync(() => StartMediaAsync(currentImagePath!, false));
+
+    internal VisionSdk.BgrImage RenderDenseImageForTest()
+    {
+        using var image = new OpenCvSharp.Mat(120, 120, OpenCvSharp.MatType.CV_8UC3, OpenCvSharp.Scalar.All(0));
+        var objects = Enumerable.Range(0, 1001).Select(i =>
+            new VisionSdk.VisionObject(0, "目标", .9f, i < 1000 ? 15 : 85, i < 1000 ? 18 : 100,
+                10, 10, 0, [], model!.Contract.Task == "segment"
+                    ? new(i < 1000 ? 21 : 91, 108, 1, 1, [255]) : null)).ToArray();
+        var prediction = new VisionSdk.Prediction(objects, new(0, 0, 0, 0, 0));
+        return model!.GenerateImageGrouped(image.Data, image.Width, image.Height, (int)image.Step(), prediction);
+    }
+
     /// <summary>自动回归入口，复用实际视频处理循环；不弹出文件选择框。</summary>
     /// <remarks>允许指定 batch、帧数或交付到第几帧时取消，验证尾批和停止收尾；不模拟推理结果。</remarks>
     internal async Task LoadVideoSampleAsync(string manifest, string video, int frames, int? batchSize = null, int? stopAfterFrames = null)
